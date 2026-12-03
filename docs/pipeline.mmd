@@ -1,0 +1,13 @@
+flowchart TB
+    U([User]) --> UI["Streamlit UI (app.py)"]
+    UI -->|Travel review| R[Review pipeline]
+    UI -->|Travel request| Q[Request pipeline]
+    R --> S["Overall sentiment<br/>nlptown BERT, 1-5 stars"]
+    R --> C["Clause split +<br/>aspect keywords"] --> A["Aspect sentiment<br/>DeBERTa ABSA<br/>(lite mode: nlptown BERT)"]
+    R --> T["Topic detection<br/>zero-shot, multi-label"]
+    Q --> I["Intent classification<br/>zero-shot, single-label"]
+    Q --> N["NER<br/>DistilBERT-NER"]
+    Q --> X["Regex rules<br/>date, duration, people, budget"]
+    S & A & T & I & N & X --> O["Result tables and charts"] --> UI
+    HUB[(Hugging Face Hub)] -.->|first download only| CACHE[(Local cache)]
+    CACHE -.->|load on CPU| M["transformers pipelines<br/>(st.cache_resource)"]
