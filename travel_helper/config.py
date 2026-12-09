@@ -92,3 +92,7 @@ TOPIC_LABELS = {
     "safety": "Safety",
 }
 TOPIC_THRESHOLD = 0.80  # chosen from the template comparison in the notebook
+
+# ---------------------------------------------------------------- week 9: multilingual
+# Languages the interface offers. Models stay English-only: other text is translated first.
+INPUT_LANGUAGES = {"auto": "Auto-detect", "en": "English", "vi": "Vietnamese"}

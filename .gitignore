@@ -5,3 +5,8 @@ __pycache__/
 models/
 *.log
 .streamlit/secrets.toml
+
+.env
+.ipynb_checkpoints/
+streamlit.log
+__pycache__/

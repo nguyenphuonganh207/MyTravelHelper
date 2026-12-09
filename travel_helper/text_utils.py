@@ -7,9 +7,17 @@ _SPLIT = re.compile(
 )
 
 
-def split_clauses(text: str) -> list:
-    """Split a review into sentences and contrasting clauses."""
-    parts = (p.strip(" ,.") for p in _SPLIT.split(text or ""))
+# Vietnamese contrast words (the equivalents of: but, however, although, while).
+_SPLIT_VI = re.compile(
+    r"(?<=[.!?])\s+|\n+|\s*;\s*|,?\s+\b(?:nhưng|tuy nhiên|tuy vậy|mặc dù|trong khi|tuy|dù)\b,?\s*",
+    re.IGNORECASE,
+)
+
+
+def split_clauses(text: str, lang: str = "en") -> list:
+    """Split a review into sentences and contrasting clauses ('en' or 'vi' rules)."""
+    pattern = _SPLIT_VI if lang == "vi" else _SPLIT
+    parts = (p.strip(" ,.") for p in pattern.split(text or ""))
     return [p for p in parts if p]
 
 

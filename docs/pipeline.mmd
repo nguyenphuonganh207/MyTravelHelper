@@ -1,13 +1,12 @@
 flowchart TB
-    U([User]) --> UI["Streamlit UI (app.py)"]
-    UI -->|Travel review| R[Review pipeline]
-    UI -->|Travel request| Q[Request pipeline]
-    R --> S["Overall sentiment<br/>nlptown BERT, 1-5 stars"]
-    R --> C["Clause split +<br/>aspect keywords"] --> A["Aspect sentiment<br/>DeBERTa ABSA<br/>(lite mode: nlptown BERT)"]
-    R --> T["Topic detection<br/>zero-shot, multi-label"]
-    Q --> I["Intent classification<br/>zero-shot, single-label"]
-    Q --> N["NER<br/>DistilBERT-NER"]
-    Q --> X["Regex rules<br/>date, duration, people, budget"]
-    S & A & T & I & N & X --> O["Result tables and charts"] --> UI
-    HUB[(Hugging Face Hub)] -.->|first download only| CACHE[(Local cache)]
-    CACHE -.->|load on CPU| M["transformers pipelines<br/>(st.cache_resource)"]
+    U(["User text: English or Vietnamese"]) --> D{"detect_language()"}
+    D -->|English| E["English text"]
+    D -->|Vietnamese / other| T["<b>translation.py</b><br/>translate_text(text, src, dest)<br/>backend: googletrans 4.x or Cloud API"]
+    T -->|English translation| E
+    U -.->|original Vietnamese text| R["Vietnamese rules and clause splitting<br/>date, duration, people, budget, evidence"]
+    E --> M["Local models (English only)<br/>sentiment + ABSA, zero-shot topics/intent, NER"]
+    M --> L["Results shown in English"]
+    R --> L
+    L --> O(["Streamlit UI: Review tab, Request tab"])
+    TT["Translator tab<br/>EN to VI or VI to EN, swap button"] <-->|translate_text| T
+    TT --> O2(["Translated passage"])

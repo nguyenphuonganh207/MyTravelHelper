@@ -1,4 +1,4 @@
-# Only needed to run the notebook on your own machine
--r requirements.txt
+# extra libraries for running the notebook
 notebook
 ipykernel
+ipywidgets
